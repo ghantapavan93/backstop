@@ -1,0 +1,59 @@
+{
+  "raw": {
+    "extraction": {
+      "product_line": "PDP",
+      "carrier": "Aldermoor",
+      "disclaimer_delivered": true,
+      "disclaimer_seconds": 25,
+      "disclaimer_span": "We do not offer every plan available in your area. Currently we represent 26 organizations which offer 3,740 products in your area. Please contact Medicare.gov or 1-800-MEDICARE to get information on all of your options.",
+      "benefits_started_seconds": 125,
+      "benefits_span": "The Aldermoor plan available in Fernvale County has a $40 monthly premium, a $370 drug deductible and a $4200 maximum out-of-pocket.",
+      "disclaimer_compliant": false,
+      "disclaimer_basis": "ordering:before-benefits (25s < 125s -> non-compliant)",
+      "soa_collected": true,
+      "soa_span": "I've sent the Scope of Appointment to your email so we can go over specific plans. Can you sign it while we're on the line?",
+      "appointment_scheduled": true,
+      "appointment_hours_after_soa": 2,
+      "soa_wait_compliant": true,
+      "superlatives": [],
+      "numeric_claims": [
+        {
+          "value": "40",
+          "context": "monthly premium"
+        },
+        {
+          "value": "370",
+          "context": "drug deductible"
+        },
+        {
+          "value": "4200",
+          "context": "maximum out-of-pocket"
+        }
+      ],
+      "pii_detected": []
+    },
+    "composition": {
+      "summary": "The agent discussed plan benefits before the disclaimer, which is non-compliant. The agent also scheduled the appointment 2 days after sending the Scope of Appointment, which is compliant.",
+      "coaching_note": "Tamika should ensure the disclaimer is read before discussing plan benefits. Next, she should schedule the appointment within 24 hours of sending the Scope of Appointment to maintain compliance.",
+      "crm_record": {
+        "disposition": "Scheduled Appointment",
+        "product_line": "PDP",
+        "carrier": "Aldermoor",
+        "next_step": "Follow up with Mr. Kowalski on the scheduled plan review in 48 hours."
+      }
+    }
+  },
+  "latency_ms": 18284,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "qwen2.5:7b-instruct",
+    "provider": "ollama",
+    "mode": "json",
+    "attempts": [
+      "json"
+    ],
+    "tool_mode": "disabled: two consecutive tool-call misses; JSON mode from here on"
+  },
+  "recorded_at": "2026-09-22T07:49:22Z"
+}

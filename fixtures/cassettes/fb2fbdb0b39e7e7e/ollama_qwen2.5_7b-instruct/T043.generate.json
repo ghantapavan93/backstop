@@ -1,0 +1,65 @@
+{
+  "raw": {
+    "extraction": {
+      "product_line": "PDP",
+      "carrier": "Unity Crest Health",
+      "disclaimer_delivered": true,
+      "disclaimer_compliant": true,
+      "disclaimer_seconds": 25,
+      "disclaimer_span": "We do not offer every plan available in your area. Currently we represent 26 organizations which offer 3,740 products in your area. Please contact Medicare.gov or 1-800-MEDICARE to get information on all of your options.",
+      "benefits_started_seconds": 149,
+      "benefits_span": "The Unity Crest Health plan available in Dunmore County has a $45 monthly premium, a $110 drug deductible and a $4000 maximum out-of-pocket.",
+      "disclaimer_basis": "ordering:before-benefits (25s < 149s -> compliant)",
+      "soa_collected": true,
+      "soa_span": "I've sent the Scope of Appointment to your email so we can go over specific plans. Can you sign it while we're on the line?",
+      "appointment_scheduled": true,
+      "appointment_hours_after_soa": 3,
+      "soa_wait_compliant": true,
+      "superlatives": [
+        {
+          "text": "Honestly, this is the best plan in Dunmore County, nobody beats it.",
+          "substantiated": false,
+          "flagged": true
+        }
+      ],
+      "numeric_claims": [
+        {
+          "value": "$45",
+          "context": "monthly premium"
+        },
+        {
+          "value": "$110",
+          "context": "drug deductible"
+        },
+        {
+          "value": "$4000",
+          "context": "maximum out-of-pocket"
+        }
+      ],
+      "pii_detected": []
+    },
+    "composition": {
+      "summary": "The agent followed the required disclosure and collected the Scope of Appointment before discussing plan benefits. However, a superlative was used, which could be misleading.",
+      "coaching_note": "Owen used a superlative, 'nobody beats it,' which could be seen as misleading. Ensure to provide balanced information and avoid superlatives that could mislead the customer.",
+      "crm_record": {
+        "disposition": "Scheduled Follow-Up",
+        "product_line": "PDP",
+        "carrier": "Unity Crest Health",
+        "next_step": "Review plan with customer in 72 hours"
+      }
+    }
+  },
+  "latency_ms": 18701,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "qwen2.5:7b-instruct",
+    "provider": "ollama",
+    "mode": "json",
+    "attempts": [
+      "json"
+    ],
+    "tool_mode": "disabled: two consecutive tool-call misses; JSON mode from here on"
+  },
+  "recorded_at": "2026-09-22T07:57:28Z"
+}

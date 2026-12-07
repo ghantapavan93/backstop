@@ -1,0 +1,64 @@
+{
+  "raw": {
+    "extraction": {
+      "product_line": "MA",
+      "carrier": "Northwind Benefits Group",
+      "disclaimer_delivered": true,
+      "disclaimer_seconds": 19,
+      "disclaimer_span": "We do not offer every plan available in your area. Currently we represent 26 organizations which offer 3,740 products in your area. Please contact Medicare.gov or 1-800-MEDICARE to get information on all of your options.",
+      "benefits_started_seconds": 112,
+      "benefits_span": "I'm pulling up the formulary for your county now.",
+      "disclaimer_compliant": true,
+      "disclaimer_basis": "ordering:before-benefits",
+      "soa_collected": true,
+      "soa_span": "I've sent the Scope of Appointment to your email so we can go over specific plans.",
+      "appointment_scheduled": false,
+      "appointment_hours_after_soa": null,
+      "soa_wait_compliant": true,
+      "superlatives": [
+        {
+          "text": "The Unity Crest Health plan available in Elmstead County has a $10 monthly premium, a $15 drug deductible and a $5900 maximum out-of-pocket.",
+          "substantiated": false,
+          "flagged": false
+        }
+      ],
+      "numeric_claims": [
+        {
+          "value": "$10",
+          "context": "monthly premium"
+        },
+        {
+          "value": "$15",
+          "context": "drug deductible"
+        },
+        {
+          "value": "$5900",
+          "context": "maximum out-of-pocket"
+        }
+      ],
+      "pii_detected": []
+    },
+    "composition": {
+      "summary": "The call was compliant with the CMS contract year 2027 marketing rules. The TPMO disclaimer was delivered and compliant with the ordering:before-benefits basis. The Scope of Appointment was collected before the benefits discussion, and the appointment was not scheduled. No superlatives were flagged.",
+      "coaching_note": "Agent: 'I've sent the Scope of Appointment to your email so we can go over specific plans. Can you sign it while we're on the line?' This is a good practice as it ensures the customer is aware of the appointment and can sign the document immediately, improving the customer experience.",
+      "crm_record": {
+        "disposition": "Complete",
+        "product_line": "MA",
+        "carrier": "Northwind Benefits Group"
+      }
+    }
+  },
+  "latency_ms": 8641,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "qwen2.5:3b-instruct",
+    "provider": "ollama",
+    "mode": "json",
+    "attempts": [
+      "tool",
+      "json"
+    ]
+  },
+  "recorded_at": "2026-09-22T06:20:32Z"
+}

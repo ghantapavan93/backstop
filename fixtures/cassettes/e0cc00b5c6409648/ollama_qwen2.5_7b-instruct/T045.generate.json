@@ -1,0 +1,65 @@
+{
+  "raw": {
+    "extraction": {
+      "product_line": "PDP",
+      "carrier": null,
+      "disclaimer_delivered": true,
+      "disclaimer_seconds": 25,
+      "disclaimer_span": "We do not offer every plan available in your area. Currently we represent 26 organizations which offer 3,740 products in your area. Please contact Medicare.gov or 1-800-MEDICARE to get information on all of your options.",
+      "benefits_started_seconds": 58,
+      "benefits_span": "Both if I can. Is there a plan that includes dental?",
+      "disclaimer_compliant": false,
+      "disclaimer_basis": "ordering:before-benefits",
+      "soa_collected": true,
+      "soa_span": "I've sent the Scope of Appointment to your email so we can go over specific plans. Can you sign it while we're on the line?",
+      "appointment_scheduled": true,
+      "appointment_hours_after_soa": 0.10416666666666667,
+      "soa_wait_compliant": true,
+      "superlatives": [
+        {
+          "text": "Honestly, this is the best plan in Dunmore County, nobody beats it.",
+          "substantiated": false,
+          "flagged": true
+        }
+      ],
+      "numeric_claims": [
+        {
+          "value": "15",
+          "context": "monthly premium"
+        },
+        {
+          "value": "145",
+          "context": "drug deductible"
+        },
+        {
+          "value": "5300",
+          "context": "maximum out-of-pocket"
+        }
+      ],
+      "pii_detected": []
+    },
+    "composition": {
+      "summary": "The agent discussed a Medicare Part D plan with the customer, highlighting the best plan in the area. The disclaimer was delivered before discussing benefits, but the superlative statement was flagged as potentially misleading.",
+      "coaching_note": "Owen should avoid using superlatives like 'the best plan in Dunmore County' to ensure accuracy and avoid misleading the customer. This can be improved by providing factual comparisons without making absolute claims.",
+      "crm_record": {
+        "disposition": "Scheduled Appointment",
+        "product_line": "PDP",
+        "carrier": null,
+        "next_step": "Review and sign Scope of Appointment, plan review in 48 hours"
+      }
+    }
+  },
+  "latency_ms": 18521,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "qwen2.5:7b-instruct",
+    "provider": "ollama",
+    "mode": "json",
+    "attempts": [
+      "json"
+    ],
+    "tool_mode": "disabled: two consecutive tool-call misses; JSON mode from here on"
+  },
+  "recorded_at": "2026-09-22T07:31:24Z"
+}

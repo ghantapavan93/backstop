@@ -1,0 +1,55 @@
+{
+  "raw": {
+    "extraction": {
+      "product_line": "MA",
+      "carrier": "Bellhaven",
+      "disclaimer_delivered": false,
+      "disclaimer_compliant": false,
+      "disclaimer_basis": null,
+      "soa_collected": true,
+      "soa_span": "I've sent the Scope of Appointment to your email so we can go over specific plans. Can you sign it while we're on the line?",
+      "appointment_scheduled": true,
+      "appointment_hours_after_soa": 1.5,
+      "soa_wait_compliant": true,
+      "superlatives": [],
+      "numeric_claims": [
+        {
+          "value": "$0 monthly premium",
+          "context": "Bellhaven plan"
+        },
+        {
+          "value": "$75 drug deductible",
+          "context": "Bellhaven plan"
+        },
+        {
+          "value": "$6600 maximum out-of-pocket",
+          "context": "Bellhaven plan"
+        }
+      ],
+      "pii_detected": []
+    },
+    "composition": {
+      "summary": "The agent discussed Medicare Advantage plan details with Mr. Alvarez, but did not deliver the required disclaimer before discussing benefits. The Scope of Appointment was collected and an appointment was scheduled.",
+      "coaching_note": "Jordan, it's important to ensure the disclaimer is read before discussing any plan benefits to comply with CMS rules. In this call, the disclaimer was not read until after the benefits discussion, which is non-compliant. Next time, make sure to read the disclaimer first.",
+      "crm_record": {
+        "disposition": "Plan Discussion",
+        "product_line": "MA",
+        "carrier": "Bellhaven",
+        "next_step": "Follow up with Mr. Alvarez on the scheduled appointment"
+      }
+    }
+  },
+  "latency_ms": 12270,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "qwen2.5:7b-instruct",
+    "provider": "ollama",
+    "mode": "json",
+    "attempts": [
+      "json"
+    ],
+    "tool_mode": "disabled: two consecutive tool-call misses; JSON mode from here on"
+  },
+  "recorded_at": "2026-09-23T09:01:59Z"
+}

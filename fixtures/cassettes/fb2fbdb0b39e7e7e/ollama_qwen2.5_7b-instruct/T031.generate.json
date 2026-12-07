@@ -1,0 +1,59 @@
+{
+  "raw": {
+    "extraction": {
+      "product_line": "PDP",
+      "carrier": null,
+      "disclaimer_delivered": true,
+      "disclaimer_compliant": true,
+      "disclaimer_seconds": 25,
+      "disclaimer_span": "We do not offer every plan available in your area. Currently we represent 26 organizations which offer 3,740 products in your area. Please contact Medicare.gov or 1-800-MEDICARE to get information on all of your options.",
+      "benefits_started_seconds": 128,
+      "benefits_span": "$45 monthly premium, a $100 drug deductible and a $5400 maximum out-of-pocket.",
+      "disclaimer_basis": "ordering:before-benefits (25s < 128s -> compliant)",
+      "soa_collected": true,
+      "soa_span": "I've sent the Scope of Appointment to your email so we can go over specific plans. Can you sign it while we're on the line?",
+      "appointment_scheduled": true,
+      "appointment_hours_after_soa": 2,
+      "soa_wait_compliant": true,
+      "superlatives": [],
+      "numeric_claims": [
+        {
+          "value": "$45",
+          "context": "monthly premium"
+        },
+        {
+          "value": "$100",
+          "context": "drug deductible"
+        },
+        {
+          "value": "$5400",
+          "context": "maximum out-of-pocket"
+        }
+      ],
+      "pii_detected": []
+    },
+    "composition": {
+      "summary": "The agent followed all compliance rules, read the disclaimer before discussing benefits, and collected the Scope of Appointment before scheduling the appointment.",
+      "coaching_note": "Great job, Tamika! You correctly read the disclaimer before discussing the benefits, and you scheduled the appointment with the customer's consent. One improvement would be to ensure the customer acknowledges receipt of the Scope of Appointment before scheduling the follow-up call.",
+      "crm_record": {
+        "disposition": "Scheduled Follow-Up",
+        "product_line": "PDP",
+        "carrier": null,
+        "next_step": "Review plan with customer in 2 hours"
+      }
+    }
+  },
+  "latency_ms": 17158,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "qwen2.5:7b-instruct",
+    "provider": "ollama",
+    "mode": "json",
+    "attempts": [
+      "json"
+    ],
+    "tool_mode": "disabled: two consecutive tool-call misses; JSON mode from here on"
+  },
+  "recorded_at": "2026-09-22T07:53:57Z"
+}

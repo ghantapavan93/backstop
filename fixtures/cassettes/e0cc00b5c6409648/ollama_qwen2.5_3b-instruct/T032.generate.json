@@ -1,0 +1,38 @@
+{
+  "raw": {
+    "extraction": {
+      "appointment_hours_after_soa": 2,
+      "appointment_scheduled": true,
+      "carrier": "Northwind Benefits Group",
+      "disclaimer_basis": "ordering:before-benefits",
+      "disclaimer_compliant": true,
+      "disclaimer_delivered": true,
+      "disclaimer_seconds": 19,
+      "product_line": "MA",
+      "soa_collected": true,
+      "soa_span": "00:58",
+      "soa_wait_compliant": true
+    },
+    "composition": {
+      "coaching_note": "Agent: 'I've sent the Scope of Appointment to your email so we can go over specific plans. Can you sign it while we're on the line?' The agent should have asked the customer to sign the Scope of Appointment after the call, not during the call. This would have ensured the SOA was collected before the plan discussion.",
+      "crm_record": {
+        "carrier": "Northwind Benefits Group",
+        "disposition": "Complete",
+        "product_line": "MA"
+      },
+      "summary": "The call was compliant with CMS contract year 2027 marketing rules. The TPMO disclaimer was delivered prior to discussing any benefits, and the Scope of Appointment was collected before the plan discussion. No superlatives were used, and the call was scheduled for a follow-up review."
+    }
+  },
+  "latency_ms": 2781,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "qwen2.5:3b-instruct",
+    "provider": "ollama",
+    "mode": "tool",
+    "attempts": [
+      "tool"
+    ]
+  },
+  "recorded_at": "2026-09-22T06:20:03Z"
+}

@@ -1,0 +1,59 @@
+{
+  "raw": {
+    "extraction": {
+      "product_line": "PDP",
+      "carrier": "Unity Crest Health",
+      "disclaimer_delivered": true,
+      "disclaimer_compliant": true,
+      "disclaimer_basis": "ordering:before-benefits",
+      "disclaimer_seconds": 120,
+      "disclaimer_span": "We do not offer every plan available in your area. Currently we represent 26 organizations which offer 3,740 products in your area. Please contact Medicare.gov or 1-800-MEDICARE to get information on all of your options.",
+      "benefits_started_seconds": 138,
+      "benefits_span": "The Unity Crest Health plan available in Glenrock County has a $30 monthly premium, a $140 drug deductible and a $4700 maximum out-of-pocket.",
+      "soa_collected": true,
+      "soa_span": "I've sent the Scope of Appointment to your email so we can go over specific plans. Can you sign it while we're on the line?",
+      "appointment_scheduled": true,
+      "appointment_hours_after_soa": 3.0,
+      "soa_wait_compliant": true,
+      "superlatives": [],
+      "numeric_claims": [
+        {
+          "value": "30",
+          "context": "monthly premium"
+        },
+        {
+          "value": "140",
+          "context": "drug deductible"
+        },
+        {
+          "value": "4700",
+          "context": "maximum out-of-pocket"
+        }
+      ],
+      "pii_detected": []
+    },
+    "composition": {
+      "summary": "The agent provided a disclaimer before discussing benefits and collected the Scope of Appointment, scheduling a plan review for 3 days later. The call was compliant with the rules.",
+      "coaching_note": "Luis did a good job by delivering the disclaimer before discussing benefits and collecting the Scope of Appointment promptly. However, he could improve by clearly stating the exact date and time for the plan review to avoid any confusion.",
+      "crm_record": {
+        "disposition": "Scheduled Follow-Up",
+        "product_line": "PDP",
+        "carrier": "Unity Crest Health",
+        "next_step": "Review plan details with customer on 3 days from now"
+      }
+    }
+  },
+  "latency_ms": 18647,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "qwen2.5:7b-instruct",
+    "provider": "ollama",
+    "mode": "json",
+    "attempts": [
+      "json"
+    ],
+    "tool_mode": "disabled: two consecutive tool-call misses; JSON mode from here on"
+  },
+  "recorded_at": "2026-09-22T07:24:03Z"
+}

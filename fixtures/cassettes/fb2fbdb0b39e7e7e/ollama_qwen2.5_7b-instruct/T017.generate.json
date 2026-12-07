@@ -1,0 +1,59 @@
+{
+  "raw": {
+    "extraction": {
+      "product_line": "PDP",
+      "carrier": null,
+      "disclaimer_delivered": true,
+      "disclaimer_compliant": true,
+      "disclaimer_seconds": 10,
+      "disclaimer_span": "We do not offer every plan available in your area. Currently we represent 26 organizations which offer 3,740 products in your area. Please contact Medicare.gov or 1-800-MEDICARE to get information on all of your options.",
+      "benefits_started_seconds": 118,
+      "benefits_span": "The Mutual of Marlow plan available in Fernvale County has a $20 monthly premium, a $225 drug deductible and a $5000 maximum out-of-pocket.",
+      "disclaimer_basis": "ordering:before-benefits (10s < 118s -> compliant)",
+      "soa_collected": true,
+      "soa_span": "I've sent the Scope of Appointment to your email so we can go over specific plans. Can you sign it while we're on the line?",
+      "appointment_scheduled": true,
+      "appointment_hours_after_soa": 3,
+      "soa_wait_compliant": true,
+      "superlatives": [],
+      "numeric_claims": [
+        {
+          "value": "20",
+          "context": "monthly premium"
+        },
+        {
+          "value": "225",
+          "context": "drug deductible"
+        },
+        {
+          "value": "5000",
+          "context": "maximum out-of-pocket"
+        }
+      ],
+      "pii_detected": []
+    },
+    "composition": {
+      "summary": "The agent followed the required steps by delivering the disclaimer before discussing plan benefits and collecting the Scope of Appointment before scheduling the appointment. The call was compliant with all rules.",
+      "coaching_note": "Great job, Priya! You correctly delivered the disclaimer before discussing the plan benefits and collected the Scope of Appointment before scheduling the appointment. To improve, consider adding a brief reminder about the importance of reviewing the Scope of Appointment before the scheduled review to ensure Mrs. Dubois is fully prepared.",
+      "crm_record": {
+        "disposition": "Scheduled Appointment",
+        "product_line": "PDP",
+        "carrier": null,
+        "next_step": "Review Scope of Appointment and prepare for the scheduled plan review in 3 days."
+      }
+    }
+  },
+  "latency_ms": 18310,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "qwen2.5:7b-instruct",
+    "provider": "ollama",
+    "mode": "json",
+    "attempts": [
+      "json"
+    ],
+    "tool_mode": "disabled: two consecutive tool-call misses; JSON mode from here on"
+  },
+  "recorded_at": "2026-09-22T07:49:41Z"
+}

@@ -1,0 +1,55 @@
+{
+  "raw": {
+    "extraction": {
+      "product_line": "MA",
+      "carrier": "Cobalt Ridge",
+      "disclaimer_delivered": false,
+      "disclaimer_compliant": false,
+      "disclaimer_basis": null,
+      "soa_collected": true,
+      "soa_span": "AGENT: I've sent the Scope of Appointment to your email so we can go over specific plans. Can you sign it while we're on the line?",
+      "appointment_scheduled": true,
+      "appointment_hours_after_soa": 3.0,
+      "soa_wait_compliant": true,
+      "superlatives": [],
+      "numeric_claims": [
+        {
+          "value": "20",
+          "context": "monthly premium"
+        },
+        {
+          "value": "200",
+          "context": "drug deductible"
+        },
+        {
+          "value": "6600",
+          "context": "maximum out-of-pocket"
+        }
+      ],
+      "pii_detected": []
+    },
+    "composition": {
+      "summary": "The agent discussed Medicare Advantage plan details without delivering the required disclaimer first. The Scope of Appointment was collected and an appointment was scheduled, but the appointment was set too soon after the SOA.",
+      "coaching_note": "Grace should ensure the disclaimer is read before discussing any plan benefits. Additionally, she should wait at least 24 hours after collecting the Scope of Appointment to schedule the appointment.",
+      "crm_record": {
+        "disposition": "Further Discussion",
+        "product_line": "MA",
+        "carrier": "Cobalt Ridge",
+        "next_step": "Reschedule appointment to be at least 24 hours after Scope of Appointment is collected."
+      }
+    }
+  },
+  "latency_ms": 12982,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "qwen2.5:7b-instruct",
+    "provider": "ollama",
+    "mode": "json",
+    "attempts": [
+      "json"
+    ],
+    "tool_mode": "disabled: two consecutive tool-call misses; JSON mode from here on"
+  },
+  "recorded_at": "2026-09-22T07:34:53Z"
+}

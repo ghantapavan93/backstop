@@ -1,0 +1,59 @@
+{
+  "raw": {
+    "extraction": {
+      "product_line": "PDP",
+      "carrier": "Cobalt Ridge",
+      "disclaimer_delivered": true,
+      "disclaimer_compliant": true,
+      "disclaimer_seconds": 40,
+      "disclaimer_span": "We do not offer every plan available in your area. Currently we represent 26 organizations which offer 3,740 products in your area. Please contact Medicare.gov or 1-800-MEDICARE to get information on all of your options.",
+      "benefits_started_seconds": 25,
+      "benefits_span": "The Cobalt Ridge plan available in Glenrock County has a $30 monthly premium, a $410 drug deductible and a $5700 maximum out-of-pocket.",
+      "disclaimer_basis": "ordering:before-benefits (40s < 25s -> compliant)",
+      "soa_collected": true,
+      "soa_span": "I've sent the Scope of Appointment to your email so we can go over specific plans. Can you sign it while we're on the line?",
+      "appointment_scheduled": true,
+      "appointment_hours_after_soa": 2,
+      "soa_wait_compliant": true,
+      "superlatives": [],
+      "numeric_claims": [
+        {
+          "value": "30",
+          "context": "monthly premium"
+        },
+        {
+          "value": "410",
+          "context": "drug deductible"
+        },
+        {
+          "value": "5700",
+          "context": "maximum out-of-pocket"
+        }
+      ],
+      "pii_detected": []
+    },
+    "composition": {
+      "summary": "The agent discussed plan benefits before the disclaimer, which is compliant. The agent also collected the Scope of Appointment and scheduled a plan review, both of which were done in a timely manner.",
+      "coaching_note": "While the agent's disclaimer was delivered correctly, it could be more effective by being stated earlier in the call. Grace could say, 'Before we discuss the plan details, I need to inform you that we do not offer every plan available in your area. Currently we represent 26 organizations which offer 3,740 products in your area. Please contact Medicare.gov or 1-800-MEDICARE to get information on all of your options.' This ensures the disclaimer is heard before any benefits are discussed.",
+      "crm_record": {
+        "disposition": "Scheduled Appointment",
+        "product_line": "PDP",
+        "carrier": "Cobalt Ridge",
+        "next_step": "Review plan with customer in 48 hours"
+      }
+    }
+  },
+  "latency_ms": 19731,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "qwen2.5:7b-instruct",
+    "provider": "ollama",
+    "mode": "json",
+    "attempts": [
+      "json"
+    ],
+    "tool_mode": "disabled: two consecutive tool-call misses; JSON mode from here on"
+  },
+  "recorded_at": "2026-09-22T07:53:39Z"
+}

@@ -1,0 +1,60 @@
+{
+  "raw": {
+    "extraction": {
+      "product_line": "PDP",
+      "carrier": "Cobalt Ridge",
+      "disclaimer_delivered": true,
+      "disclaimer_compliant": true,
+      "disclaimer_seconds": 25,
+      "disclaimer_span": "We do not offer every plan available in your area. Currently we represent 26 organizations which offer 3,740 products in your area. Please contact Medicare.gov or 1-800-MEDICARE to get information on all of your options.",
+      "benefits_started_seconds": 120,
+      "benefits_span": "The Cobalt Ridge plan available in Glenrock County has a $45 monthly premium, a $420 drug deductible and a $5600 maximum out-of-pocket.",
+      "disclaimer_basis": "ordering:before-benefits",
+      "soa_collected": true,
+      "soa_span": "Let's set your plan review for 4 days from now \u2014 that's 96 hours out, which gives you time to read it.",
+      "appointment_scheduled": true,
+      "appointment_hours_after_soa": 4,
+      "soa_wait_compliant": true,
+      "superlatives": [],
+      "numeric_claims": [
+        {
+          "value": "45",
+          "context": "monthly premium"
+        },
+        {
+          "value": "420",
+          "context": "drug deductible"
+        },
+        {
+          "value": "5600",
+          "context": "maximum out-of-pocket"
+        }
+      ],
+      "pii_detected": []
+    },
+    "composition": {
+      "summary": "The agent followed all compliance rules, including delivering the disclaimer before discussing benefits and collecting the Scope of Appointment before scheduling the appointment. The call was focused on a Cobalt Ridge PDP plan, and the agent provided a clear explanation of the plan's costs.",
+      "coaching_note": "Great job, Marcus! You effectively followed all the necessary steps and provided clear information about the plan. One area for improvement is ensuring that the Scope of Appointment is collected as soon as possible after the initial discussion to avoid any delays in the process.",
+      "crm_record": {
+        "disposition": "Scheduled Appointment",
+        "product_line": "PDP",
+        "carrier": "Cobalt Ridge",
+        "next_step": "Review plan with customer in 4 days"
+      }
+    }
+  },
+  "latency_ms": 26404,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "qwen2.5:7b-instruct",
+    "provider": "ollama",
+    "mode": "json",
+    "attempts": [
+      "tool:flat",
+      "json"
+    ],
+    "tool_mode": "disabled: two consecutive tool-call misses; JSON mode from here on"
+  },
+  "recorded_at": "2026-09-23T08:45:58Z"
+}

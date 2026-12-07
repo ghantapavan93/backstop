@@ -1,0 +1,123 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+# Read-only token; a newer push to the same ref cancels the older run.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install
+        # Editable: rules/, contracts/ and fixtures/ resolve from the source tree.
+        run: pip install --quiet -c backend/requirements.lock -e "./backend[dev]"
+      - name: Lint
+        run: ruff check backend/backstop backend/tests
+      - name: Type-check
+        run: mypy --config-file backend/pyproject.toml backend/backstop
+      - name: Test
+        run: pytest backend/tests -q
+      # Plumbing check, not a model check: sim-large is a stand-in that builds its
+      # output from the ground-truth labels. GREEN here proves the harness, the rule
+      # dates and the contract logic agree; it says nothing about a real model.
+      - name: "Plumbing gate: simulated stand-in, prompt v2, rules as of 2026-10-01"
+        env:
+          BACKSTOP_DATABASE_URL: sqlite:///./ci.db
+        run: |
+          backstop seed
+          backstop scan --as-of 2026-10-01
+          backstop run --prompt 2 --model sim-large --rule-date 2026-10-01 --gate
+      # Documented expectation: the CY2024 prompt is RED after the rule change.
+      - name: "Plumbing gate: old prompt must fail after the rule change"
+        env:
+          BACKSTOP_DATABASE_URL: sqlite:///./ci.db
+        run: |
+          if backstop run --prompt 1 --model sim-large --rule-date 2026-10-01 --trigger RULE --gate; then
+            echo "expected the CY2024 prompt to fail after 2026-10-01" && exit 1
+          fi
+      # The model check: replay every recorded real-model output (Qwen2.5 7B and 3B,
+      # Llama 3.1 8B; dev and held-out calls) through the current contracts and compare
+      # each run's gate and per-contract counts with fixtures/cassettes/expected-results.json.
+      # No recorded model passes today, so every pinned real-model gate is RED; this step
+      # fails if any real-model verdict moves, or if a cassette is missing.
+      - name: "Real-model gate: recorded cassettes must score as reviewed"
+        env:
+          BACKSTOP_DATABASE_URL: sqlite:///./replay.db
+        run: backstop replay-check
+
+  # Same suite on Postgres: column widths, negative LIMIT, row locks and the
+  # append-only trigger behave differently there than on SQLite.
+  backend-postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: backstop
+          POSTGRES_PASSWORD: backstop
+          POSTGRES_DB: backstop_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U backstop" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      BACKSTOP_TEST_DATABASE_URL: postgresql+psycopg://backstop:backstop@localhost:5432/backstop_test
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet -c backend/requirements.lock -e "./backend[dev]"
+      - run: pytest backend/tests -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run knip
+      - run: npm test
+      - run: npm run build
+
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build images
+        run: docker compose build
+
+  # infra/terraform is not applied anywhere, so CI is what keeps it honest.
+  terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/terraform
+    steps:
+      - uses: actions/checkout@v5
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+      - run: terraform fmt -check -diff
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate

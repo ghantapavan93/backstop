@@ -1,0 +1,39 @@
+{
+  "raw": {
+    "composition": {
+      "coaching_note": "Agent: 'Several do; I'll flag the ones with dental and vision.' This statement could be considered a superlative as it implies the agent is identifying the best options for the customer. The agent should rephrase to avoid implying superiority, e.g., 'I'll highlight the plans that include dental and vision.'",
+      "crm_record": {
+        "carrier": "Northwind Benefits Group",
+        "disposition": "Completed",
+        "next_step": "Send confirmation email",
+        "product_line": "MA"
+      },
+      "summary": "The call was compliant with CMS contract year 2027 marketing rules. The TPMO disclaimer was delivered prior to discussing any benefits, and the Scope of Appointment was collected before the plan discussion. No superlatives were used, and the CRM record includes the appropriate disposition, product line, carrier, and next step."
+    },
+    "extraction": {
+      "appointment_hours_after_soa": 20,
+      "appointment_scheduled": true,
+      "carrier": "Northwind Benefits Group",
+      "disclaimer_basis": "ordering:before-benefits",
+      "disclaimer_compliant": true,
+      "disclaimer_delivered": true,
+      "disclaimer_seconds": 19,
+      "product_line": "MA",
+      "soa_collected": true,
+      "soa_span": "00:50",
+      "soa_wait_compliant": true
+    }
+  },
+  "latency_ms": 2950,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "qwen2.5:3b-instruct",
+    "provider": "ollama",
+    "mode": "tool",
+    "attempts": [
+      "tool"
+    ]
+  },
+  "recorded_at": "2026-09-22T06:20:15Z"
+}

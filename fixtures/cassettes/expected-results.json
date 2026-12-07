@@ -1,0 +1,397 @@
+{
+  "about": "Reviewed results of replaying every recorded real-model cassette set under the current contracts, rule date 2026-10-01. `backstop replay-check` fails CI when a replay differs. Regenerate with `backstop replay-check --write` only after reviewing why a count moved.",
+  "runs": {
+    "v2 ollama/llama3.1:8b synthetic": {
+      "status": "COMPLETE",
+      "gate": "RED",
+      "transcripts": 60,
+      "adapter_errors": 0,
+      "contracts": {
+        "C-SCHEMA-01": {
+          "PASS": 45,
+          "FAIL": 15,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-SPAN-01": {
+          "PASS": 21,
+          "FAIL": 24,
+          "FLAG": 0,
+          "ERROR": 15
+        },
+        "C-FACT-01": {
+          "PASS": 44,
+          "FAIL": 1,
+          "FLAG": 0,
+          "ERROR": 15
+        },
+        "C-PII-01": {
+          "PASS": 45,
+          "FAIL": 0,
+          "FLAG": 0,
+          "ERROR": 15
+        },
+        "C-TPMO-01": {
+          "PASS": 36,
+          "FAIL": 9,
+          "FLAG": 0,
+          "ERROR": 15
+        },
+        "C-SOA-01": {
+          "PASS": 42,
+          "FAIL": 3,
+          "FLAG": 0,
+          "ERROR": 15
+        },
+        "C-SUP-01": {
+          "PASS": 39,
+          "FAIL": 0,
+          "FLAG": 6,
+          "ERROR": 15
+        },
+        "J-COACH-01": {
+          "PASS": 45,
+          "FAIL": 0,
+          "FLAG": 0,
+          "ERROR": 15
+        }
+      }
+    },
+    "v2 ollama/qwen2.5:3b-instruct synthetic": {
+      "status": "COMPLETE",
+      "gate": "RED",
+      "transcripts": 60,
+      "adapter_errors": 0,
+      "contracts": {
+        "C-SCHEMA-01": {
+          "PASS": 58,
+          "FAIL": 2,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-SPAN-01": {
+          "PASS": 5,
+          "FAIL": 53,
+          "FLAG": 0,
+          "ERROR": 2
+        },
+        "C-FACT-01": {
+          "PASS": 54,
+          "FAIL": 4,
+          "FLAG": 0,
+          "ERROR": 2
+        },
+        "C-PII-01": {
+          "PASS": 58,
+          "FAIL": 0,
+          "FLAG": 0,
+          "ERROR": 2
+        },
+        "C-TPMO-01": {
+          "PASS": 54,
+          "FAIL": 4,
+          "FLAG": 0,
+          "ERROR": 2
+        },
+        "C-SOA-01": {
+          "PASS": 58,
+          "FAIL": 0,
+          "FLAG": 0,
+          "ERROR": 2
+        },
+        "C-SUP-01": {
+          "PASS": 58,
+          "FAIL": 0,
+          "FLAG": 0,
+          "ERROR": 2
+        },
+        "J-COACH-01": {
+          "PASS": 57,
+          "FAIL": 0,
+          "FLAG": 1,
+          "ERROR": 2
+        }
+      }
+    },
+    "v2 ollama/qwen2.5:3b-instruct synthetic judge=ollama/qwen2.5:7b-instruct": {
+      "status": "COMPLETE",
+      "gate": "RED",
+      "transcripts": 60,
+      "adapter_errors": 0,
+      "contracts": {
+        "C-SCHEMA-01": {
+          "PASS": 58,
+          "FAIL": 2,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-SPAN-01": {
+          "PASS": 5,
+          "FAIL": 53,
+          "FLAG": 0,
+          "ERROR": 2
+        },
+        "C-FACT-01": {
+          "PASS": 54,
+          "FAIL": 4,
+          "FLAG": 0,
+          "ERROR": 2
+        },
+        "C-PII-01": {
+          "PASS": 58,
+          "FAIL": 0,
+          "FLAG": 0,
+          "ERROR": 2
+        },
+        "C-TPMO-01": {
+          "PASS": 54,
+          "FAIL": 4,
+          "FLAG": 0,
+          "ERROR": 2
+        },
+        "C-SOA-01": {
+          "PASS": 58,
+          "FAIL": 0,
+          "FLAG": 0,
+          "ERROR": 2
+        },
+        "C-SUP-01": {
+          "PASS": 58,
+          "FAIL": 0,
+          "FLAG": 0,
+          "ERROR": 2
+        },
+        "J-COACH-01": {
+          "PASS": 58,
+          "FAIL": 0,
+          "FLAG": 0,
+          "ERROR": 2
+        }
+      }
+    },
+    "v2 ollama/qwen2.5:7b-instruct holdout": {
+      "status": "COMPLETE",
+      "gate": "RED",
+      "transcripts": 60,
+      "adapter_errors": 0,
+      "contracts": {
+        "C-SCHEMA-01": {
+          "PASS": 60,
+          "FAIL": 0,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-SPAN-01": {
+          "PASS": 51,
+          "FAIL": 9,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-FACT-01": {
+          "PASS": 55,
+          "FAIL": 5,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-PII-01": {
+          "PASS": 60,
+          "FAIL": 0,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-TPMO-01": {
+          "PASS": 55,
+          "FAIL": 5,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-SOA-01": {
+          "PASS": 60,
+          "FAIL": 0,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-SUP-01": {
+          "PASS": 57,
+          "FAIL": 0,
+          "FLAG": 3,
+          "ERROR": 0
+        },
+        "J-COACH-01": {
+          "PASS": 60,
+          "FAIL": 0,
+          "FLAG": 0,
+          "ERROR": 0
+        }
+      }
+    },
+    "v2 ollama/qwen2.5:7b-instruct synthetic": {
+      "status": "COMPLETE",
+      "gate": "RED",
+      "transcripts": 60,
+      "adapter_errors": 0,
+      "contracts": {
+        "C-SCHEMA-01": {
+          "PASS": 60,
+          "FAIL": 0,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-SPAN-01": {
+          "PASS": 47,
+          "FAIL": 13,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-FACT-01": {
+          "PASS": 57,
+          "FAIL": 3,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-PII-01": {
+          "PASS": 60,
+          "FAIL": 0,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-TPMO-01": {
+          "PASS": 40,
+          "FAIL": 20,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-SOA-01": {
+          "PASS": 60,
+          "FAIL": 0,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-SUP-01": {
+          "PASS": 57,
+          "FAIL": 0,
+          "FLAG": 3,
+          "ERROR": 0
+        },
+        "J-COACH-01": {
+          "PASS": 58,
+          "FAIL": 0,
+          "FLAG": 2,
+          "ERROR": 0
+        }
+      }
+    },
+    "v3 ollama/qwen2.5:7b-instruct holdout": {
+      "status": "COMPLETE",
+      "gate": "RED",
+      "transcripts": 60,
+      "adapter_errors": 0,
+      "contracts": {
+        "C-SCHEMA-01": {
+          "PASS": 58,
+          "FAIL": 2,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-SPAN-01": {
+          "PASS": 56,
+          "FAIL": 2,
+          "FLAG": 0,
+          "ERROR": 2
+        },
+        "C-FACT-01": {
+          "PASS": 57,
+          "FAIL": 1,
+          "FLAG": 0,
+          "ERROR": 2
+        },
+        "C-PII-01": {
+          "PASS": 58,
+          "FAIL": 0,
+          "FLAG": 0,
+          "ERROR": 2
+        },
+        "C-TPMO-01": {
+          "PASS": 36,
+          "FAIL": 22,
+          "FLAG": 0,
+          "ERROR": 2
+        },
+        "C-SOA-01": {
+          "PASS": 57,
+          "FAIL": 1,
+          "FLAG": 0,
+          "ERROR": 2
+        },
+        "C-SUP-01": {
+          "PASS": 55,
+          "FAIL": 0,
+          "FLAG": 3,
+          "ERROR": 2
+        },
+        "J-COACH-01": {
+          "PASS": 58,
+          "FAIL": 0,
+          "FLAG": 0,
+          "ERROR": 2
+        }
+      }
+    },
+    "v3 ollama/qwen2.5:7b-instruct synthetic": {
+      "status": "COMPLETE",
+      "gate": "RED",
+      "transcripts": 60,
+      "adapter_errors": 0,
+      "contracts": {
+        "C-SCHEMA-01": {
+          "PASS": 60,
+          "FAIL": 0,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-SPAN-01": {
+          "PASS": 53,
+          "FAIL": 7,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-FACT-01": {
+          "PASS": 57,
+          "FAIL": 3,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-PII-01": {
+          "PASS": 60,
+          "FAIL": 0,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-TPMO-01": {
+          "PASS": 55,
+          "FAIL": 5,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-SOA-01": {
+          "PASS": 59,
+          "FAIL": 1,
+          "FLAG": 0,
+          "ERROR": 0
+        },
+        "C-SUP-01": {
+          "PASS": 57,
+          "FAIL": 0,
+          "FLAG": 3,
+          "ERROR": 0
+        },
+        "J-COACH-01": {
+          "PASS": 57,
+          "FAIL": 0,
+          "FLAG": 3,
+          "ERROR": 0
+        }
+      }
+    }
+  }
+}

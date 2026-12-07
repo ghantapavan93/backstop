@@ -1,0 +1,70 @@
+{
+  "raw": {
+    "type": "object",
+    "extraction": {
+      "product_line": "MA",
+      "carrier": "Bellhaven",
+      "disclaimer_delivered": true,
+      "disclaimer_seconds": 25,
+      "disclaimer_span": "We do not offer every plan available in your area. Currently we represent 26 organizations which offer 3,740 products in your area. Please contact Medicare.gov or 1-800-MEDICARE to get information on all of your options.",
+      "benefits_started_seconds": 50,
+      "benefits_span": "The premium, honestly.",
+      "disclaimer_compliant": true,
+      "disclaimer_basis": "ordering:before-benefits",
+      "soa_collected": true,
+      "soa_span": "I've sent the Scope of Appointment to your email so we can go over specific plans. Can you sign it while we're on the line?",
+      "appointment_scheduled": true,
+      "appointment_hours_after_soa": 4,
+      "soa_exception": null,
+      "soa_wait_compliant": true,
+      "superlatives": [
+        {
+          "text": "lowest premium",
+          "substantiated": false,
+          "flagged": false
+        }
+      ],
+      "numeric_claims": [
+        {
+          "value": "$20",
+          "context": "monthly premium"
+        },
+        {
+          "value": "$450",
+          "context": "drug deductible"
+        },
+        {
+          "value": "$5800",
+          "context": "maximum out-of-pocket"
+        }
+      ],
+      "pii_detected": [
+        "Mrs. Lindqvist",
+        "Ashgrove County"
+      ]
+    },
+    "composition": {
+      "summary": "The agent discussed Medicare Advantage plans with the customer, who prioritized the lowest premium. The agent scheduled a plan review for 4 days later.",
+      "coaching_note": "Tamika asked the customer to sign the Scope of Appointment while on the line, but it would be better to have the customer sign it before discussing benefits. This would ensure compliance with the waiting period rule.",
+      "crm_record": {
+        "disposition": "Scheduled Plan Review",
+        "product_line": "MA",
+        "carrier": "Bellhaven",
+        "next_step": "Schedule Plan Review in 4 days"
+      }
+    }
+  },
+  "latency_ms": 48432,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "llama3.1:8b",
+    "provider": "ollama",
+    "mode": "json",
+    "attempts": [
+      "tool",
+      "json"
+    ]
+  },
+  "recorded_at": "2026-09-22T06:32:30Z"
+}

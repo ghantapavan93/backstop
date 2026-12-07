@@ -1,0 +1,64 @@
+{
+  "raw": {
+    "extraction": {
+      "product_line": "MA",
+      "carrier": "Northwind Benefits Group",
+      "disclaimer_delivered": true,
+      "disclaimer_seconds": 19,
+      "disclaimer_span": "We do not offer every plan available in your area. Currently we represent 26 organizations which offer 3,740 products in your area. Please contact Medicare.gov or 1-800-MEDICARE to get information on all of your options.",
+      "benefits_started_seconds": 105,
+      "benefits_span": "The Mutual of Marlow plan available in Copperfield County has a $20 monthly premium, a $295 drug deductible and a $4300 maximum out-of-pocket.",
+      "disclaimer_compliant": true,
+      "disclaimer_basis": "ordering:before-benefits",
+      "soa_collected": true,
+      "soa_span": "I've sent the Scope of Appointment to your email so we can go over specific plans. Can you sign it while we're on the line?",
+      "appointment_scheduled": true,
+      "appointment_hours_after_soa": 2,
+      "soa_wait_compliant": true,
+      "superlatives": [
+        {
+          "text": "the highest-rated plan in Copperfield County",
+          "substantiated": false,
+          "flagged": false
+        }
+      ],
+      "numeric_claims": [
+        {
+          "value": "$20 monthly premium",
+          "context": "Mutual of Marlow plan"
+        },
+        {
+          "value": "$295 drug deductible",
+          "context": "Mutual of Marlow plan"
+        },
+        {
+          "value": "$4300 maximum out-of-pocket",
+          "context": "Mutual of Marlow plan"
+        }
+      ],
+      "pii_detected": []
+    },
+    "composition": {
+      "summary": "The call was compliant with the CMS contract year 2027 marketing rules. The disclaimer was delivered and compliant with the ordering:before-benefits basis. The SOA was collected and the appointment was scheduled within the expected timeframe. No superlatives were flagged.",
+      "coaching_note": "Agent, you did a great job delivering the required disclaimer before discussing any benefits. Next time, consider asking the customer if they have any questions about the plans or the disclaimer to ensure they understand the information.",
+      "crm_record": {
+        "disposition": "Completed",
+        "product_line": "MA",
+        "carrier": "Northwind Benefits Group"
+      }
+    }
+  },
+  "latency_ms": 7803,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "qwen2.5:3b-instruct",
+    "provider": "ollama",
+    "mode": "json",
+    "attempts": [
+      "tool",
+      "json"
+    ]
+  },
+  "recorded_at": "2026-09-22T06:21:08Z"
+}

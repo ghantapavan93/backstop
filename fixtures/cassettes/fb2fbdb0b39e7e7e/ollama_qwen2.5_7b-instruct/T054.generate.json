@@ -1,0 +1,62 @@
+{
+  "raw": {
+    "extraction": {
+      "product_line": "PDP",
+      "carrier": null,
+      "disclaimer_delivered": true,
+      "disclaimer_compliant": true,
+      "disclaimer_seconds": 25,
+      "disclaimer_span": "We do not offer every plan available in your area. Currently we represent 26 organizations which offer 3,740 products in your area. Please contact Medicare.gov or 1-800-MEDICARE to get information on all of your options.",
+      "benefits_started_seconds": 130,
+      "benefits_span": "The Aldermoor plan available in Ashgrove County has a $0 monthly premium, a $155 drug deductible and a $5400 maximum out-of-pocket.",
+      "disclaimer_basis": "ordering:before-benefits (25s < 130s -> compliant)",
+      "soa_collected": true,
+      "soa_span": "I've sent the Scope of Appointment to your email so we can go over specific plans. Can you sign it while we're on the line?",
+      "appointment_scheduled": true,
+      "appointment_hours_after_soa": 3,
+      "soa_wait_compliant": true,
+      "superlatives": [],
+      "numeric_claims": [
+        {
+          "value": "0",
+          "context": "monthly premium"
+        },
+        {
+          "value": "155",
+          "context": "drug deductible"
+        },
+        {
+          "value": "5400",
+          "context": "maximum out-of-pocket"
+        }
+      ],
+      "pii_detected": [
+        "1XX3-XX9-XX23",
+        "09/17/1950"
+      ]
+    },
+    "composition": {
+      "summary": "The agent followed the required steps by delivering the disclaimer before discussing plan benefits and collecting the Scope of Appointment before scheduling the appointment. However, the agent should avoid collecting sensitive information like Medicare numbers and dates of birth during the call to prevent data breaches.",
+      "coaching_note": "Tamika did well in delivering the disclaimer and collecting the Scope of Appointment before scheduling the appointment. However, it's important to avoid collecting sensitive information like Medicare numbers and dates of birth during the call. This can be improved by having a separate process for collecting such information.",
+      "crm_record": {
+        "disposition": "Scheduled Appointment",
+        "product_line": "PDP",
+        "carrier": null,
+        "next_step": "Review plan with customer and send confirmation email"
+      }
+    }
+  },
+  "latency_ms": 18794,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "qwen2.5:7b-instruct",
+    "provider": "ollama",
+    "mode": "json",
+    "attempts": [
+      "json"
+    ],
+    "tool_mode": "disabled: two consecutive tool-call misses; JSON mode from here on"
+  },
+  "recorded_at": "2026-09-22T08:00:56Z"
+}

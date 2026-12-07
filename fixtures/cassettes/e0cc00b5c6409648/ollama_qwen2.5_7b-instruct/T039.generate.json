@@ -1,0 +1,59 @@
+{
+  "raw": {
+    "extraction": {
+      "product_line": "PDP",
+      "carrier": "Cobalt Ridge",
+      "disclaimer_delivered": true,
+      "disclaimer_compliant": true,
+      "disclaimer_basis": "ordering:before-benefits",
+      "disclaimer_seconds": 25,
+      "disclaimer_span": "We do not offer every plan available in your area. Currently we represent 26 organizations which offer 3,740 products in your area. Please contact Medicare.gov or 1-800-MEDICARE to get information on all of your options.",
+      "benefits_started_seconds": 127,
+      "benefits_span": "The Cobalt Ridge plan available in Fernvale County has a $25 monthly premium, a $65 drug deductible and a $3500 maximum out-of-pocket.",
+      "soa_collected": true,
+      "soa_span": "I've sent the Scope of Appointment to your email so we can go over specific plans. Can you sign it while we're on the line?",
+      "appointment_scheduled": true,
+      "appointment_hours_after_soa": null,
+      "soa_wait_compliant": true,
+      "superlatives": [],
+      "numeric_claims": [
+        {
+          "value": "25",
+          "context": "monthly premium"
+        },
+        {
+          "value": "65",
+          "context": "drug deductible"
+        },
+        {
+          "value": "3500",
+          "context": "maximum out-of-pocket"
+        }
+      ],
+      "pii_detected": []
+    },
+    "composition": {
+      "summary": "The agent followed all compliance rules, including delivering the disclaimer before discussing benefits and collecting the Scope of Appointment before scheduling the appointment. The customer was interested in a plan that included dental coverage, and the agent provided details on the Cobalt Ridge plan available in Fernvale County.",
+      "coaching_note": "Great job, Luis! You effectively followed all the necessary steps and provided clear information to the customer. One improvement would be to ensure the customer fully understands the plan details before scheduling the appointment, as the customer seemed eager to proceed immediately.",
+      "crm_record": {
+        "disposition": "Appointment Scheduled",
+        "product_line": "PDP",
+        "carrier": "Cobalt Ridge",
+        "next_step": "Review and sign the Scope of Appointment"
+      }
+    }
+  },
+  "latency_ms": 17595,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "qwen2.5:7b-instruct",
+    "provider": "ollama",
+    "mode": "json",
+    "attempts": [
+      "json"
+    ],
+    "tool_mode": "disabled: two consecutive tool-call misses; JSON mode from here on"
+  },
+  "recorded_at": "2026-09-22T07:29:42Z"
+}

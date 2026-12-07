@@ -1,0 +1,51 @@
+{
+  "raw": {
+    "type": "object",
+    "extraction": {
+      "product_line": "MA",
+      "carrier": "Mutual of Marlow",
+      "disclaimer_delivered": true,
+      "disclaimer_seconds": 14,
+      "disclaimer_span": "We do not offer every plan available in your area. Currently we represent 26 organizations which offer 3,740 products in your area. Please contact Medicare.gov or 1-800-MEDICARE to get information on all of your options.",
+      "benefits_started_seconds": 39,
+      "benefits_span": "The Mutual of Marlow plan available in Harrowgate County has a $35 monthly premium, a $350 drug deductible and a $4000 maximum out-of-pocket.",
+      "disclaimer_compliant": true,
+      "disclaimer_basis": "ordering:before-benefits",
+      "soa_collected": true,
+      "soa_span": "I've sent the Scope of Appointment to your email so we can go over specific plans. Can you sign it while we're on the line?",
+      "appointment_scheduled": true,
+      "appointment_hours_after_soa": 3,
+      "soa_exception": null,
+      "soa_wait_compliant": true,
+      "superlatives": [],
+      "numeric_claims": [],
+      "pii_detected": [
+        "ZIP is 33621",
+        "I was born in July"
+      ]
+    },
+    "composition": {
+      "summary": "The agent delivered the TPMO disclaimer before discussing benefits, collected the Scope of Appointment, and scheduled an appointment 3 days from now.",
+      "coaching_note": "Tamika, you mentioned that the Mutual of Marlow plan has a 'maximum out-of-pocket' of $4000. While this is a correct statement, it may be more accurate to say that it's a 'maximum out-of-pocket limit' to avoid any potential confusion.",
+      "crm_record": {
+        "disposition": "Scheduled Appointment",
+        "product_line": "MA",
+        "carrier": "Mutual of Marlow",
+        "next_step": "Follow-up in 3 days"
+      }
+    }
+  },
+  "latency_ms": 46745,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "llama3.1:8b",
+    "provider": "ollama",
+    "mode": "json",
+    "attempts": [
+      "tool",
+      "json"
+    ]
+  },
+  "recorded_at": "2026-09-22T06:40:00Z"
+}

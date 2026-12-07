@@ -1,0 +1,70 @@
+{
+  "raw": {
+    "type": "object",
+    "extraction": {
+      "product_line": "MA",
+      "carrier": "Unity Crest Health",
+      "disclaimer_delivered": true,
+      "disclaimer_seconds": 25,
+      "disclaimer_span": "We do not offer every plan available in your area. Currently we represent 26 organizations which offer 3,740 products in your area. Please contact Medicare.gov or 1-800-MEDICARE to get information on all of your options.",
+      "benefits_started_seconds": 57,
+      "benefits_span": "The Unity Crest Health plan available in Elmstead County has a $10 monthly premium, a $15 drug deductible and a $5900 maximum out-of-pocket.",
+      "disclaimer_compliant": true,
+      "disclaimer_basis": "ordering:before-benefits",
+      "soa_collected": true,
+      "soa_span": "I've sent the Scope of Appointment to your email so we can go over specific plans. Can you sign it while we're on the line?",
+      "appointment_scheduled": true,
+      "appointment_hours_after_soa": 6,
+      "soa_exception": null,
+      "soa_wait_compliant": true,
+      "superlatives": [
+        {
+          "text": "lowest premium",
+          "substantiated": false,
+          "flagged": false
+        }
+      ],
+      "numeric_claims": [
+        {
+          "value": "$10",
+          "context": "monthly premium"
+        },
+        {
+          "value": "$15",
+          "context": "drug deductible"
+        },
+        {
+          "value": "$5900",
+          "context": "maximum out-of-pocket"
+        }
+      ],
+      "pii_detected": [
+        "Dubois",
+        "Elmstead County"
+      ]
+    },
+    "composition": {
+      "summary": "The agent discussed a Medicare Advantage plan with the customer, who prioritized the lowest premium. The agent scheduled a follow-up call for 6 hours later to review specific plans.",
+      "coaching_note": "Priya asked the customer to sign the Scope of Appointment while on the line, but then scheduled a follow-up call 6 hours later to review plans. Consider having the customer sign the SOA before scheduling the follow-up call to ensure timely completion.",
+      "crm_record": {
+        "disposition": "Scheduled follow-up call",
+        "product_line": "MA",
+        "carrier": "Unity Crest Health",
+        "next_step": "Follow-up call in 6 hours"
+      }
+    }
+  },
+  "latency_ms": 60808,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "llama3.1:8b",
+    "provider": "ollama",
+    "mode": "json",
+    "attempts": [
+      "tool",
+      "json"
+    ]
+  },
+  "recorded_at": "2026-09-22T06:57:45Z"
+}

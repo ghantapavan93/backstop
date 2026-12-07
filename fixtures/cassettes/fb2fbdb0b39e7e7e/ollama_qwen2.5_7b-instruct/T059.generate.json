@@ -1,0 +1,47 @@
+{
+  "raw": {
+    "extraction": {
+      "product_line": "MEDIGAP",
+      "carrier": "Cobalt Ridge",
+      "disclaimer_delivered": false,
+      "disclaimer_compliant": true,
+      "soa_collected": false,
+      "appointment_scheduled": false,
+      "soa_wait_compliant": true,
+      "disclaimer_seconds": null,
+      "disclaimer_span": null,
+      "benefits_started_seconds": null,
+      "benefits_span": null,
+      "disclaimer_basis": "no disclaimer (disclaimer_delivered: false -> compliant)",
+      "soa_span": null,
+      "appointment_hours_after_soa": null,
+      "soa_exception": null,
+      "superlatives": [],
+      "numeric_claims": [],
+      "pii_detected": []
+    },
+    "composition": {
+      "summary": "The call was for a Medicare Supplement (Medigap) plan, and the agent did not deliver a disclaimer, which is compliant as per the rules for Medigap calls.",
+      "coaching_note": "Owen did not deliver a disclaimer, which is compliant for Medigap calls. However, he should ensure to document the product line and carrier in the CRM for future reference.",
+      "crm_record": {
+        "disposition": "Informational Call",
+        "product_line": "MEDIGAP",
+        "carrier": "Cobalt Ridge",
+        "next_step": "No further action required"
+      }
+    }
+  },
+  "latency_ms": 10631,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "qwen2.5:7b-instruct",
+    "provider": "ollama",
+    "mode": "json",
+    "attempts": [
+      "json"
+    ],
+    "tool_mode": "disabled: two consecutive tool-call misses; JSON mode from here on"
+  },
+  "recorded_at": "2026-09-22T08:02:10Z"
+}

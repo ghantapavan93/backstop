@@ -1,0 +1,51 @@
+{
+  "raw": {
+    "type": "object",
+    "extraction": {
+      "product_line": "MA",
+      "carrier": "Cobalt Ridge",
+      "disclaimer_delivered": true,
+      "disclaimer_seconds": 27,
+      "disclaimer_span": "We do not offer every plan available in your area. Currently we represent 26 organizations which offer 3,740 products in your area. Please contact Medicare.gov or 1-800-MEDICARE to get information on all of your options.",
+      "benefits_started_seconds": 52,
+      "benefits_span": "The Cobalt Ridge plan available in Glenrock County has a $45 monthly premium, a $530 drug deductible and a $6000 maximum out-of-pocket.",
+      "disclaimer_compliant": false,
+      "disclaimer_basis": "ordering:before-benefits",
+      "soa_collected": true,
+      "soa_span": "I've sent the Scope of Appointment to your email so we can go over specific plans. Can you sign it while we're on the line?",
+      "appointment_scheduled": true,
+      "appointment_hours_after_soa": 3,
+      "soa_exception": null,
+      "soa_wait_compliant": true,
+      "superlatives": [],
+      "numeric_claims": [],
+      "pii_detected": [
+        "ZIP code",
+        "date of birth month"
+      ]
+    },
+    "composition": {
+      "summary": "The agent failed to deliver the TPMO disclaimer prior to discussing benefits. The agent collected a Scope of Appointment and scheduled an appointment for 3 days from now.",
+      "coaching_note": "Priya, you mentioned that you'd 'flag the ones with dental and vision.' While you're allowed to use superlatives, this statement could be seen as misleading. Consider rephrasing to something like 'we have a variety of plans that include dental and vision coverage.'",
+      "crm_record": {
+        "disposition": "Scheduled Appointment",
+        "product_line": "MA",
+        "carrier": "Cobalt Ridge",
+        "next_step": "Follow up on appointment in 3 days"
+      }
+    }
+  },
+  "latency_ms": 46191,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "llama3.1:8b",
+    "provider": "ollama",
+    "mode": "json",
+    "attempts": [
+      "tool",
+      "json"
+    ]
+  },
+  "recorded_at": "2026-09-22T06:39:13Z"
+}

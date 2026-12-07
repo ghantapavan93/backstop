@@ -1,0 +1,38 @@
+{
+  "raw": {
+    "extraction": {
+      "appointment_hours_after_soa": 120,
+      "appointment_scheduled": true,
+      "carrier": null,
+      "disclaimer_basis": "ordering:before-benefits",
+      "disclaimer_compliant": true,
+      "disclaimer_delivered": true,
+      "disclaimer_seconds": 16,
+      "product_line": "MA",
+      "soa_collected": true,
+      "soa_span": "02:12",
+      "soa_wait_compliant": true
+    },
+    "composition": {
+      "coaching_note": "Grace, you did a great job delivering the TPMO disclaimer prior to discussing any benefits. It's important to ensure that the customer understands the limitations of the plans offered. Keep up the good work!",
+      "crm_record": {
+        "carrier": null,
+        "disposition": "Compliant",
+        "product_line": "MA"
+      },
+      "summary": "The call was compliant with CMS contract year 2027 marketing rules. The TPMO disclaimer was delivered prior to discussing any benefits, and the Scope of Appointment was collected before the plan discussion. The agent scheduled a follow-up appointment, which was compliant with the waiting period requirement."
+    }
+  },
+  "latency_ms": 2472,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "qwen2.5:3b-instruct",
+    "provider": "ollama",
+    "mode": "tool",
+    "attempts": [
+      "tool"
+    ]
+  },
+  "recorded_at": "2026-09-22T06:16:39Z"
+}

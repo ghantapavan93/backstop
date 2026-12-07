@@ -1,0 +1,58 @@
+{
+  "raw": {
+    "extraction": {
+      "product_line": "PDP",
+      "carrier": "Cobalt Ridge",
+      "disclaimer_delivered": true,
+      "disclaimer_compliant": true,
+      "disclaimer_seconds": 25,
+      "disclaimer_span": "We do not offer every plan available in your area. Currently we represent 26 organizations which offer 3,740 products in your area. Please contact Medicare.gov or 1-800-MEDICARE to get information on all of your options.",
+      "benefits_started_seconds": 52,
+      "benefits_span": "The Cobalt Ridge plan available in Brindle County has a $0 monthly premium, a $155 drug deductible and a $6300 maximum out-of-pocket.",
+      "soa_collected": true,
+      "soa_span": "Let's do your plan review later today \u2014 that's about 4 hours from now.",
+      "appointment_scheduled": true,
+      "appointment_hours_after_soa": 4,
+      "soa_wait_compliant": true,
+      "superlatives": [],
+      "numeric_claims": [
+        {
+          "value": "$0",
+          "context": "monthly premium"
+        },
+        {
+          "value": "$155",
+          "context": "drug deductible"
+        },
+        {
+          "value": "$6300",
+          "context": "maximum out-of-pocket"
+        }
+      ],
+      "pii_detected": []
+    },
+    "composition": {
+      "summary": "The agent followed all compliance rules by delivering the disclaimer before discussing benefits and collecting the Scope of Appointment before scheduling the appointment. The call was compliant.",
+      "coaching_note": "Jordan did a great job by adhering to all the necessary compliance steps. However, it would be beneficial to ensure that the Scope of Appointment is collected as soon as possible after the initial discussion to avoid any delays.",
+      "crm_record": {
+        "disposition": "Scheduled Appointment",
+        "product_line": "PDP",
+        "carrier": "Cobalt Ridge",
+        "next_step": "Plan Review"
+      }
+    }
+  },
+  "latency_ms": 16278,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "model": "qwen2.5:7b-instruct",
+    "provider": "ollama",
+    "mode": "json",
+    "attempts": [
+      "json"
+    ],
+    "tool_mode": "disabled: two consecutive tool-call misses; JSON mode from here on"
+  },
+  "recorded_at": "2026-09-22T07:54:32Z"
+}

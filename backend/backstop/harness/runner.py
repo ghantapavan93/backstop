@@ -313,11 +313,15 @@ def check_contracts_seeded(session: Session, contracts_dir) -> None:
     stored = {c.code: c for c in session.scalars(select(Contract)).all()}
     if not specs or not stored:
         raise ValueError("no contracts to score against; run `backstop seed`")
-    if set(specs) != set(stored):
-        missing = sorted(set(specs) - set(stored))
-        extra = sorted(set(stored) - set(specs))
-        raise ValueError(f"contracts.yaml and the seeded contracts differ (not seeded: {missing}, "
-                         f"not in contracts.yaml: {extra}); run `backstop seed`")
+    missing = sorted(set(specs) - set(stored))
+    if missing:
+        raise ValueError(f"contracts in contracts.yaml are not seeded: {missing}; run `backstop seed`")
+    extra = sorted(set(stored) - set(specs))
+    if extra:
+        # Seeding never deletes a contract (past runs point at its versions), so reseeding cannot
+        # clear this; say what can.
+        raise ValueError(f"seeded contracts are missing from contracts.yaml: {extra}; restore them in "
+                         "contracts.yaml, or start from a fresh database")
     for code, spec in specs.items():
         contract = stored[code]
         rule = session.scalar(select(Rule).where(Rule.code == spec["rule"])) if spec.get("rule") else None

@@ -8,12 +8,14 @@ with no contracts gated GREEN. ``execute_run`` now refuses both.
 
 from __future__ import annotations
 
+import re
 import shutil
 import tempfile
 from datetime import date
 from pathlib import Path
 
 import pytest
+import yaml
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
@@ -93,3 +95,14 @@ def test_seeding_the_edit_lets_the_run_proceed(db, edited_settings):
 def test_a_run_with_no_seeded_contracts_is_refused(db_without_contracts, settings):
     with db_without_contracts() as session, pytest.raises(ValueError, match="no contracts to score against"):
         _run(session, settings)
+
+
+def test_a_contract_removed_from_the_yaml_names_the_way_out(db, settings, tmp_path):
+    contracts_dir = tmp_path / "contracts"
+    shutil.copytree(settings.contracts_dir, contracts_dir)
+    doc = yaml.safe_load((contracts_dir / "contracts.yaml").read_text(encoding="utf-8"))
+    removed = doc["contracts"].pop()["code"]
+    (contracts_dir / "contracts.yaml").write_text(yaml.safe_dump(doc, sort_keys=False), encoding="utf-8")
+    edited = settings.model_copy(update={"contracts_dir": contracts_dir})
+    with db() as session, pytest.raises(ValueError, match=re.escape(f"missing from contracts.yaml: ['{removed}']")):
+        _run(session, edited)

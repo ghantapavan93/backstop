@@ -49,7 +49,7 @@ Results carrying an approved, unexpired override (a test case approved by a seco
 
 ## Versioning
 
-`backstop seed` syncs this file into the database. A new contract starts at version 1. A changed definition (title, description, severity, kind, check, owner, rule, spec, judge or `n_runs`) appends a new version effective that day and writes a `contract.version_created` audit event with the before and after values. Past runs keep the version they used. The run key includes a hash of this file, so editing it produces new runs instead of reusing old ones.
+`backstop seed` syncs this file into the database. A new contract starts at version 1. A changed definition (title, description, severity, kind, check, owner, rule, spec, judge or `n_runs`) appends a new version effective that day and writes a `contract.version_created` audit event with the before and after values. Past runs keep the version they used. The run key includes a hash of this file, so editing it produces new runs instead of reusing old ones. A run refuses to start while this file and the seeded contracts differ, or when no contracts are seeded: run `backstop seed` after an edit, so the set a run names is the set it was scored under.
 
 ## Adding a contract
 

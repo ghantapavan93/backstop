@@ -302,6 +302,30 @@ def _stored_definition(contract: Contract) -> dict[str, Any]:
     }
 
 
+def check_contracts_seeded(session: Session, contracts_dir) -> None:
+    """Refuse to score under a contract set the database does not hold.
+
+    The run key hashes ``contracts.yaml`` on disk, but scoring reads the seeded contracts. If
+    the YAML was edited without ``backstop seed``, a run would claim the new set while being
+    gated by the old one. A run with no contracts at all would gate GREEN on nothing."""
+    doc = yaml.safe_load((contracts_dir / "contracts.yaml").read_text(encoding="utf-8"))
+    specs = {spec["code"]: spec for spec in doc.get("contracts") or []}
+    stored = {c.code: c for c in session.scalars(select(Contract)).all()}
+    if not specs or not stored:
+        raise ValueError("no contracts to score against; run `backstop seed`")
+    if set(specs) != set(stored):
+        missing = sorted(set(specs) - set(stored))
+        extra = sorted(set(stored) - set(specs))
+        raise ValueError(f"contracts.yaml and the seeded contracts differ (not seeded: {missing}, "
+                         f"not in contracts.yaml: {extra}); run `backstop seed`")
+    for code, spec in specs.items():
+        contract = stored[code]
+        rule = session.scalar(select(Rule).where(Rule.code == spec["rule"])) if spec.get("rule") else None
+        if not contract.versions or _stored_definition(contract) != _contract_definition(spec, rule):
+            raise ValueError(f"contract {code} in contracts.yaml differs from the seeded version; "
+                             "run `backstop seed`")
+
+
 def seed_contracts(session: Session, contracts_dir, *, actor: str = "system:seed") -> list[Contract]:
     """Sync contracts/contracts.yaml into the database.
 
@@ -816,6 +840,7 @@ def execute_run(
 
     # ---- key: same inputs, same run (idempotent), unless the last attempt failed
     corpus_hash = hashlib.sha256("|".join(f"{t.code}:{t.corpus_hash}" for t in transcripts).encode()).hexdigest()[:16]
+    check_contracts_seeded(session, settings.contracts_dir)
     cs_hash = contract_set_hash(settings.contracts_dir)
     rs_hash = rule_set_hash(session, rule_date, pv)
     tag = "" if judge_model_id == model_id and judge_n is None else f":judge={judge_model_id}:n={judge_n or 'default'}"

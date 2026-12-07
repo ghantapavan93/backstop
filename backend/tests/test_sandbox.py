@@ -6,7 +6,7 @@ import base64
 import json
 import logging
 import threading
-from datetime import date
+from datetime import UTC, date, datetime
 
 import pytest
 from fastapi.testclient import TestClient
@@ -136,9 +136,14 @@ def test_direction_comes_from_the_staleness_engine(client, session):
     assert (soa["direction"], soa["reason"]) == (verdict.direction, verdict.reason)
 
 
-def test_default_as_of_is_today(client):
+def test_default_as_of_is_today_in_the_compliance_time_zone(client, monkeypatch):
+    # 02:00 UTC on 10 March is still 9 March in New York (the default compliance zone), so
+    # this instant tells "today in the compliance zone" apart from the host's or UTC's date.
+    from backstop.core import clock
+
+    monkeypatch.setattr(clock, "_now", lambda: datetime(2026, 3, 10, 2, 0, tzinfo=UTC))
     body = client.post("/api/sandbox/artifact", json={"text": SOA_LINE}, headers=auth("engineer")).json()
-    assert body["as_of"] == date.today().isoformat()
+    assert body["as_of"] == "2026-03-09"
 
 
 @pytest.mark.parametrize("as_of", ["1990-01-01", "0001-01-01"])

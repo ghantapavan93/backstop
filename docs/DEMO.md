@@ -30,11 +30,12 @@ code trees were:
 `rules`, `contracts`, `fixtures` and `scripts` are identical in this repository (check
 with `git rev-parse HEAD:<dir>`). The published tree differs from the recorded one only
 in these files, from two fixes made after the recording (an override is bound to the
-prompt and adapter as well; the status badge runs the full audit-chain check):
+prompt and adapter as well; the status badge runs the full audit-chain check) and one
+test fix (the default-date test pins the clock instead of reading the host's date):
 
 - `backend/backstop/api/audit.py`, `api/ops.py`, `api/review.py`, `core/audit.py`,
   `core/review_actions.py`, `harness/contracts.py`, `harness/runner.py`
-- `backend/tests/test_audit_tail.py`, `test_override_scope.py`,
+- `backend/tests/test_audit_tail.py`, `test_override_scope.py`, `test_sandbox.py`,
   `test_run_statistics_api.py`, and `test_audit_incremental.py` replaced by
   `test_status_chain.py`
 - `frontend/src/api/types.ts`, `components/layout/StatusRail.tsx`, `mocks/server.ts`,

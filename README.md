@@ -6,9 +6,9 @@ contracts and held-out calls before it ships, and shows the evidence for every v
 
 [![CI](https://github.com/ghantapavan93/backstop/actions/workflows/ci.yml/badge.svg)](https://github.com/ghantapavan93/backstop/actions/workflows/ci.yml)
 
-[![Demo video: a prompt fix that passes on development calls, fails on held-out calls, and is stopped by the gate](docs/media/demo-thumbnail.png)](https://github.com/ghantapavan93/backstop/releases/download/demo-v1/demo.mp4)
+[![Demo video: a prompt fix that passes on development calls, fails on held-out calls, and is stopped by the gate](docs/media/demo-thumbnail.png)](https://pavankalyan-eta.vercel.app/demos/backstop-demo.mp4)
 
-Demo video (88 s, MP4): https://github.com/ghantapavan93/backstop/releases/download/demo-v1/demo.mp4
+Demo video (88 s): [play it in the browser](https://pavankalyan-eta.vercel.app/demos/backstop-demo.mp4), or [download the MP4](https://github.com/ghantapavan93/backstop/releases/download/demo-v1/demo.mp4) from the release.
 
 All rights reserved: the code is published for reference, not under an open-source licence
 ([LICENSE](LICENSE)).

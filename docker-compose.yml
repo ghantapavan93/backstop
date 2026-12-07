@@ -43,6 +43,10 @@ services:
       # Real models: the recorded cassettes replay with no provider at all. To record new
       # ones from inside the container, point at the host's Ollama or set a free-tier key.
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434/v1}
+      # Only loopback counts as "this machine" for real or pasted transcripts. Inside the
+      # container the host's Ollama is host.docker.internal, so the operator vouches for it
+      # here. Exact hostnames, comma-separated; set it empty to trust none.
+      BACKSTOP_TRUSTED_OLLAMA_HOSTS: ${BACKSTOP_TRUSTED_OLLAMA_HOSTS-host.docker.internal}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}

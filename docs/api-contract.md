@@ -147,7 +147,8 @@ outcomes}` — never the text; text is never logged.
   `summary.stale` splits into `over_restrictive`/`under_restrictive`/`reverify`.
   Default `as_of` is today.
 * **Transcript.** Local Ollama models only (a hosted `model_id` → 422), so pasted
-  text never leaves the server. Default: the smallest pulled of
+  text never leaves the server. An `OLLAMA_BASE_URL` that is not loopback or listed
+  in `BACKSTOP_TRUSTED_OLLAMA_HOSTS` → 409 before any probe or call. Default: the smallest pulled of
   `ollama/qwen2.5:3b-instruct`, `ollama/qwen2.5:7b-instruct`. No reachable model
   → 409 `"No live model is reachable from this server; the recorded runs still
   replay. Start Ollama to try a transcript."`; a requested model not pulled →

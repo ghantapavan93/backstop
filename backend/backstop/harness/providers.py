@@ -30,7 +30,7 @@ class Provider:
     extra_headers: dict[str, str] = field(default_factory=dict)
     # May this provider receive REAL (ingested, non-synthetic) transcripts? Only a model
     # running on this machine may. Hosted free tiers log and may train on inputs. True is
-    # necessary, not sufficient: base_url must also be loopback (``is_loopback_url``).
+    # necessary, not sufficient: base_url must also be local (``endpoint_is_local``).
     real_data_allowed: bool = False
 
     def api_key(self) -> str | None:
@@ -137,6 +137,31 @@ def availability() -> dict[str, bool]:
 ANTHROPIC_REAL_DATA_ENV = "BACKSTOP_ALLOW_ANTHROPIC_REAL_DATA"
 
 
+# Hosts the operator vouches for as their own, counted as local alongside loopback:
+# comma-separated exact hostnames, no wildcards (Docker: "host.docker.internal").
+TRUSTED_OLLAMA_HOSTS_ENV = "BACKSTOP_TRUSTED_OLLAMA_HOSTS"
+
+
+def _endpoint_host(url: str) -> str | None:
+    """The lowercased host of a well-formed http(s) URL, else None (fail closed).
+
+    A URL with userinfo (``user@host``) or a backslash in its authority is refused
+    outright, so a parser that reads ``localhost@evil.com`` differently cannot route
+    around the checks below.
+    """
+    try:
+        parts = urlsplit(url.strip())
+        host = parts.hostname
+        _ = parts.port  # raises ValueError on a malformed or out-of-range port
+    except ValueError:
+        return None
+    if parts.scheme not in ("http", "https") or not host:
+        return None
+    if "@" in parts.netloc or "\\" in parts.netloc:
+        return None
+    return host
+
+
 def is_loopback_url(url: str) -> bool:
     """True only when ``url`` is an http(s) URL whose host is this machine's loopback interface.
 
@@ -144,18 +169,10 @@ def is_loopback_url(url: str) -> bool:
     Everything else is remote: other names (no DNS lookup happens here, so
     ``host.docker.internal`` or ``localhost.example.com`` count as remote), LAN and
     wildcard addresses such as 192.168.x.x or 0.0.0.0, and shorthand such as ``127.1``.
-    A URL with userinfo (``user@host``) is refused outright, so a parser that reads
-    ``localhost@evil.com`` differently cannot route around the check. Unparseable fails closed.
+    Unparseable fails closed.
     """
-    try:
-        parts = urlsplit(url.strip())
-        host = parts.hostname
-        _ = parts.port  # raises ValueError on a malformed or out-of-range port
-    except ValueError:
-        return False
-    if parts.scheme not in ("http", "https") or not host:
-        return False
-    if "@" in parts.netloc or "\\" in parts.netloc:
+    host = _endpoint_host(url)
+    if host is None:
         return False
     if host == "localhost":
         return True
@@ -165,11 +182,34 @@ def is_loopback_url(url: str) -> bool:
         return False
 
 
+def trusted_ollama_hosts() -> frozenset[str]:
+    """Hostnames listed in BACKSTOP_TRUSTED_OLLAMA_HOSTS. Entries with a wildcard are ignored."""
+    raw = os.environ.get(TRUSTED_OLLAMA_HOSTS_ENV, "")
+    hosts = (h.strip().lower().strip("[]") for h in raw.split(","))
+    return frozenset(h for h in hosts if h and "*" not in h)
+
+
+def endpoint_is_local(url: str) -> bool:
+    """Loopback, or a host the operator listed in BACKSTOP_TRUSTED_OLLAMA_HOSTS (exact match
+    on the parsed hostname, so ``host.docker.internal.evil.com`` is not ``host.docker.internal``)."""
+    if is_loopback_url(url):
+        return True
+    host = _endpoint_host(url)
+    return host is not None and host in trusted_ollama_hosts()
+
+
+def ollama_endpoint_is_local() -> bool:
+    """May the configured Ollama (OLLAMA_BASE_URL) receive real or pasted text? The one check
+    both the real-data guard and the sandbox use; the ``ollama/`` name alone proves nothing."""
+    return endpoint_is_local(PROVIDERS["ollama"].base_url)
+
+
 def real_data_refusal(model_id: str) -> str | None:
     """None when ``model_id`` may receive real (ingested) transcripts, else the reason it may not.
 
-    Allowed: Ollama models whose endpoint (OLLAMA_BASE_URL) is loopback on this machine;
-    Anthropic models when BACKSTOP_ALLOW_ANTHROPIC_REAL_DATA=1.
+    Allowed: Ollama models whose endpoint (OLLAMA_BASE_URL) is loopback on this machine or a
+    host listed in BACKSTOP_TRUSTED_OLLAMA_HOSTS; Anthropic models when
+    BACKSTOP_ALLOW_ANTHROPIC_REAL_DATA=1.
     Refused: hosted free tiers (Groq, Gemini AI Studio, OpenRouter), an Ollama endpoint on
     any other host, and anything unknown.
     """
@@ -180,11 +220,12 @@ def real_data_refusal(model_id: str) -> str | None:
                 f"{ANTHROPIC_REAL_DATA_ENV}=1 is configured (a BAA / data agreement is in place)")
     provider = provider_for(model_id)
     if provider is not None and provider.real_data_allowed:
-        if is_loopback_url(provider.base_url):
+        if endpoint_is_local(provider.base_url):
             return None
         # The URL itself is not echoed: it may carry credentials.
-        return (f"real transcripts may not be sent to {model_id}: the '{provider.name}' endpoint is not "
-                f"loopback on this machine (only localhost, 127.0.0.0/8 or [::1] count as local)")
+        return (f"real transcripts may not be sent to {model_id}: the '{provider.name}' endpoint is not on "
+                f"this machine (only localhost, 127.0.0.0/8, [::1] or a host listed in "
+                f"{TRUSTED_OLLAMA_HOSTS_ENV} count as local)")
     where = f"the hosted '{provider.name}' free tier" if provider is not None else "an unknown provider"
     return (f"real transcripts may not be sent to {model_id} ({where}); ingested calls may only go to a "
             f"local Ollama model, or to Anthropic with {ANTHROPIC_REAL_DATA_ENV}=1")

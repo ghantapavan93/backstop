@@ -111,7 +111,7 @@ Settings are read from the environment or a `.env` file in the working directory
 | `BACKSTOP_ENVIRONMENT_LABEL` | `PROTOTYPE · SYNTHETIC DATA` | Banner text in the UI. |
 | `BACKSTOP_REPO_ROOT` | auto-detected | Overrides repository-root detection. |
 
-Read elsewhere in the code: `ANTHROPIC_API_KEY`, `GROQ_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `OLLAMA_BASE_URL` (default `http://127.0.0.1:11434/v1`), `BACKSTOP_INGEST_KEEP_AGENT_NAMES` (keep agent names on ingest), and `BACKSTOP_ALLOW_ANTHROPIC_REAL_DATA` (allow real transcripts to reach Anthropic). All are unset by default.
+Read elsewhere in the code: `ANTHROPIC_API_KEY`, `GROQ_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `OLLAMA_BASE_URL` (default `http://127.0.0.1:11434/v1`), `BACKSTOP_TRUSTED_OLLAMA_HOSTS` (exact hostnames, besides loopback, whose Ollama may receive real or pasted transcripts; listing one is the operator vouching the host is theirs), `BACKSTOP_INGEST_KEEP_AGENT_NAMES` (keep agent names on ingest), and `BACKSTOP_ALLOW_ANTHROPIC_REAL_DATA` (allow real transcripts to reach Anthropic). All are unset by default.
 
 ## Database and migrations
 

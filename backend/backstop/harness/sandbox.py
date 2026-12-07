@@ -28,7 +28,12 @@ from backstop.core.impact import in_force_version
 from backstop.harness import contracts as ct
 from backstop.harness import workflow as wf
 from backstop.harness.ingest import redact
-from backstop.harness.providers import MODELS, PROVIDERS
+from backstop.harness.providers import (
+    MODELS,
+    PROVIDERS,
+    TRUSTED_OLLAMA_HOSTS_ENV,
+    ollama_endpoint_is_local,
+)
 from backstop.models import Contract, Rule
 
 PROMPT_VERSION = 2
@@ -39,6 +44,9 @@ MAX_CONCURRENT = 2
 
 NO_MODEL = ("No live model is reachable from this server; the recorded runs still replay. "
             "Start Ollama to try a transcript.")
+NOT_LOCAL = ("The sandbox runs only on an Ollama on this machine, and OLLAMA_BASE_URL points at another host, "
+             "so nothing was sent. An operator who runs that host can vouch for it with "
+             f"{TRUSTED_OLLAMA_HOSTS_ENV}.")
 TIMEOUT_MESSAGE = (f"The local model did not finish within {int(TIMEOUT_SECONDS)} s, so the check was abandoned "
                    "and nothing was saved. Try a shorter transcript or the smaller model.")
 
@@ -195,6 +203,9 @@ def check_transcript(
     timeout: float | None = None,
 ) -> dict[str, Any]:
     """Run one pasted transcript. Raises SandboxError subclasses; writes nothing."""
+    # "Local" is where the endpoint is, not the "ollama/" name: checked before any probe or call.
+    if not ollama_endpoint_is_local():
+        raise NoModel(NOT_LOCAL)
     chosen = pick_model(model_id, (probe_fn or probe)())
     redacted_text, counts = redact(text)
     logic = _logic_in_force(session, compliance_today())

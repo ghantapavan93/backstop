@@ -416,6 +416,55 @@ def test_requested_local_model_must_be_pulled(client, ollama):
     assert transcript(client, model_id="ollama/llama3.1:8b").json()["model_id"] == "ollama/llama3.1:8b"
 
 
+TRUSTED_ENV = "BACKSTOP_TRUSTED_OLLAMA_HOSTS"
+
+
+def _point_ollama_at(monkeypatch, base_url):
+    import dataclasses
+
+    from backstop.harness import providers
+
+    moved = dataclasses.replace(providers.PROVIDERS["ollama"], base_url=base_url)
+    monkeypatch.setitem(providers.PROVIDERS, "ollama", moved)
+
+
+@pytest.mark.parametrize("base_url", ["http://gpu-box.example.com:11434/v1", "http://192.168.1.20:11434/v1",
+                                      "http://host.docker.internal:11434/v1"])
+def test_a_remote_ollama_endpoint_is_refused_before_any_text_is_sent(client, ollama, monkeypatch, base_url):
+    """An ollama/ model is not local because of its name: the endpoint must be this machine."""
+    monkeypatch.delenv(TRUSTED_ENV, raising=False)
+    _point_ollama_at(monkeypatch, base_url)
+    r = transcript(client)
+    assert r.status_code == 409, r.text
+    assert "OLLAMA_BASE_URL" in r.json()["detail"] and TRUSTED_ENV in r.json()["detail"]
+    assert "gpu-box" not in r.json()["detail"] and "192.168" not in r.json()["detail"]
+    assert ollama["built_for"] == [] and ollama["adapter"].seen == []
+
+
+@pytest.mark.parametrize("base_url", ["http://127.0.0.1:11434/v1", "http://localhost:11434/v1",
+                                      "http://[::1]:11434/v1"])
+def test_a_loopback_ollama_endpoint_runs(client, ollama, monkeypatch, base_url):
+    monkeypatch.delenv(TRUSTED_ENV, raising=False)
+    _point_ollama_at(monkeypatch, base_url)
+    assert transcript(client).status_code == 200
+
+
+def test_a_host_the_operator_trusts_runs(client, ollama, monkeypatch):
+    _point_ollama_at(monkeypatch, "http://host.docker.internal:11434/v1")
+    monkeypatch.setenv(TRUSTED_ENV, "host.docker.internal")
+    assert transcript(client).status_code == 200
+
+
+@pytest.mark.parametrize("base_url", ["http://host.docker.internal.evil.com:11434/v1",
+                                      "http://evil-host.docker.internal:11434/v1",
+                                      "http://host.docker.internal@evil.com:11434/v1"])
+def test_near_misses_of_a_trusted_host_are_still_refused(client, ollama, monkeypatch, base_url):
+    _point_ollama_at(monkeypatch, base_url)
+    monkeypatch.setenv(TRUSTED_ENV, "host.docker.internal")
+    assert transcript(client).status_code == 409
+    assert ollama["built_for"] == []
+
+
 def test_happy_path_runs_grounding_contracts_and_reports_label_ones(client, ollama):
     r = transcript(client, product_line="MA")
     assert r.status_code == 200, r.text

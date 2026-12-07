@@ -13,8 +13,10 @@ provider's page before quoting them.
 
 from __future__ import annotations
 
+import ipaddress
 import os
 from dataclasses import dataclass, field
+from urllib.parse import urlsplit
 
 
 @dataclass(frozen=True)
@@ -27,7 +29,8 @@ class Provider:
     notes: str
     extra_headers: dict[str, str] = field(default_factory=dict)
     # May this provider receive REAL (ingested, non-synthetic) transcripts? Only a model
-    # running on this machine may. Hosted free tiers log and may train on inputs.
+    # running on this machine may. Hosted free tiers log and may train on inputs. True is
+    # necessary, not sufficient: base_url must also be loopback (``is_loopback_url``).
     real_data_allowed: bool = False
 
     def api_key(self) -> str | None:
@@ -134,11 +137,41 @@ def availability() -> dict[str, bool]:
 ANTHROPIC_REAL_DATA_ENV = "BACKSTOP_ALLOW_ANTHROPIC_REAL_DATA"
 
 
+def is_loopback_url(url: str) -> bool:
+    """True only when ``url`` is an http(s) URL whose host is this machine's loopback interface.
+
+    Loopback means the literal name ``localhost``, an address in 127.0.0.0/8, or ``::1``.
+    Everything else is remote: other names (no DNS lookup happens here, so
+    ``host.docker.internal`` or ``localhost.example.com`` count as remote), LAN and
+    wildcard addresses such as 192.168.x.x or 0.0.0.0, and shorthand such as ``127.1``.
+    A URL with userinfo (``user@host``) is refused outright, so a parser that reads
+    ``localhost@evil.com`` differently cannot route around the check. Unparseable fails closed.
+    """
+    try:
+        parts = urlsplit(url.strip())
+        host = parts.hostname
+        _ = parts.port  # raises ValueError on a malformed or out-of-range port
+    except ValueError:
+        return False
+    if parts.scheme not in ("http", "https") or not host:
+        return False
+    if "@" in parts.netloc or "\\" in parts.netloc:
+        return False
+    if host == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
+
+
 def real_data_refusal(model_id: str) -> str | None:
     """None when ``model_id`` may receive real (ingested) transcripts, else the reason it may not.
 
-    Allowed: local Ollama models; Anthropic models when BACKSTOP_ALLOW_ANTHROPIC_REAL_DATA=1.
-    Refused: hosted free tiers (Groq, Gemini AI Studio, OpenRouter) and anything unknown.
+    Allowed: Ollama models whose endpoint (OLLAMA_BASE_URL) is loopback on this machine;
+    Anthropic models when BACKSTOP_ALLOW_ANTHROPIC_REAL_DATA=1.
+    Refused: hosted free tiers (Groq, Gemini AI Studio, OpenRouter), an Ollama endpoint on
+    any other host, and anything unknown.
     """
     if model_id.startswith("claude-") or model_id.startswith("anthropic/"):
         if os.environ.get(ANTHROPIC_REAL_DATA_ENV, "").strip().lower() in ("1", "true", "yes"):
@@ -147,7 +180,11 @@ def real_data_refusal(model_id: str) -> str | None:
                 f"{ANTHROPIC_REAL_DATA_ENV}=1 is configured (a BAA / data agreement is in place)")
     provider = provider_for(model_id)
     if provider is not None and provider.real_data_allowed:
-        return None
+        if is_loopback_url(provider.base_url):
+            return None
+        # The URL itself is not echoed: it may carry credentials.
+        return (f"real transcripts may not be sent to {model_id}: the '{provider.name}' endpoint is not "
+                f"loopback on this machine (only localhost, 127.0.0.0/8 or [::1] count as local)")
     where = f"the hosted '{provider.name}' free tier" if provider is not None else "an unknown provider"
     return (f"real transcripts may not be sent to {model_id} ({where}); ingested calls may only go to a "
             f"local Ollama model, or to Anthropic with {ANTHROPIC_REAL_DATA_ENV}=1")

@@ -192,6 +192,17 @@ SQLite has one write lock. A request that may write takes it up front (`BEGIN IM
   enrollments, not a calendar date.
 - **Readiness ages** are measured when the page is read, not at `as_of`, and
   there is no task history table, so there is no burn-down trend line.
+- **The held-out calls are a validation set once anyone has looked at them.** A test
+  set gives an unbiased estimate only if it is scored once, after every choice is
+  made. H001–H060 were that for prompt v3: recorded once, after v3 was written. But
+  every comparison shows their per-contract directions and p-values to every role,
+  so a prompt written after reading them is partly tuned on them, and repeated
+  looks while iterating turn them into a validation set whose results read better
+  than they should. Backstop does not count or limit those looks. If a held-out
+  number will back a release decision, keep a final split nobody has seen (for
+  example, a new draw with a different `HOLDOUT_SEED` in `harness/corpus.py`) and
+  score it once at the end, or at least record how often and by whom the held-out
+  results were consulted before the decision.
 - Nothing here is compliance advice. Backstop surfaces staleness with
   citations; it never opines beyond the quoted rule text.
 

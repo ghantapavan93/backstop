@@ -24,7 +24,7 @@ In summary:
 | Authorization | Operating endpoints require `engineer` or `admin`; governance (access review, rule-corpus adoption, audit checkpoints) requires `admin`; review decisions require a named user |
 | Audit | Append-only table (database triggers), SHA-256 hash chain, `GET /api/audit/verify`, admin checkpoints kept outside the database |
 | Personal data | Ingest and the sandbox redact PII before storage or matching (`backend/backstop/core/pii.py`) |
-| Model egress | Real transcripts go only to a local model unless explicitly allowed (`RealDataGuard`) |
+| Model egress | Real transcripts go only to a model on this machine unless explicitly allowed (`RealDataGuard`); an Ollama endpoint counts as local only if its host is `localhost`, `127.0.0.0/8` or `[::1]` |
 | Secrets | Environment variables only; `.env` is never committed; see [`.env.example`](.env.example) |
 | Network | Only the nginx gateway is published; API and database bind to localhost; strict security headers |
 

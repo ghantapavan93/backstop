@@ -125,8 +125,10 @@ What the numbers say, and what they do not:
   violations), and 2 v3 outputs failed the schema. **On the held-out calls
   v3 is significantly worse** on this check (McNemar p = 3.8 × 10⁻⁶). v2's own
   error rate also differs between the two draws (20 of 60 vs 5 of 60, Fisher
-  p = 0.0013), which points to model instability as much as to overfitting:
-  one generation per call cannot rank these two prompts. On this evidence
+  p = 0.0013). The adapter requests temperature 0 (the recordings do
+  not store the setting), so the model most likely handles the two draws differently
+  rather than sampling noisily; that explains the reversal as
+  much as overfitting does, and 60 calls a side cannot rank these two prompts. On this evidence
   neither prompt ships, and the deterministic contract, not the
   model's own explanation, is what caught it. Both held-out runs replay in
   the demo (Runs → "Held-out check").

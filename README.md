@@ -35,8 +35,10 @@ endpoint and the test behind it.
   on it, contracts and the source of the check code, so a changed rule or check is never
   served from cache.
 - **A person on every decision.** Each blocking failure becomes a review task with an
-  owner. An override mutes the gate only after a second person approves it. Roles are
-  enforced by the server, and the audit log is hash-chained.
+  owner. An override mutes the gate only after a second person approves it, and it is kept
+  as a regression case bound to that exact failure, model, prompt and adapter, so a
+  different failure later still blocks (`backend/backstop/core/review_actions.py`, `backend/tests/test_override_scope.py`).
+  Roles are enforced by the server, and the audit log is hash-chained.
 
 ## Quickstart
 
@@ -73,8 +75,11 @@ Every number below is computed by the product from recorded outputs and pinned b
   regression, not a model passing.
 - **What the evidence supports:** on held-out calls v3 is significantly worse on this
   check, and v2's own error rate also differs between the sets (20 of 60 against 5 of
-  60, Fisher p = 0.0013). That points to model instability as much as to overfitting:
-  one generation per call cannot rank these prompts. The gate blocks both.
+  60, Fisher p = 0.0013). The adapter requests temperature 0 (the recordings do not
+  store the setting), so this is unlikely to be sampling noise: the model handles the
+  two sets differently (same generator, different seed), which explains the reversal as
+  much as overfitting does. Sixty calls a side cannot rank these prompts. The gate
+  blocks both.
 - On the release-blocking contracts combined, the held-out calls show no significant
   difference (p = 0.13): the stricter evidence contracts fail both prompts often.
 - 524 backend tests (CI runs them on SQLite and PostgreSQL; one, the check against the
@@ -91,6 +96,7 @@ Every number below is computed by the product from recorded outputs and pinned b
 | What the demo shows, and where each part lives | [docs/DEMO.md](docs/DEMO.md) |
 | How the system fits together | [docs/architecture.md](docs/architecture.md), [docs/adr/](docs/adr/) |
 | How it is evaluated | [docs/reviewer-faq.md](docs/reviewer-faq.md), [docs/eval-report.md](docs/eval-report.md) |
+| How three local models compare (failures per contract, seconds per call) and how to run real models for $0 | [docs/free-tier-models.md](docs/free-tier-models.md) |
 | Limitations, and what is real | [docs/honesty.md](docs/honesty.md), [docs/RED-TEAM.md](docs/RED-TEAM.md) |
 | Why it exists, and how the history was made | [docs/background.md](docs/background.md) |
 | The decisions, and why | [docs/decisions.md](docs/decisions.md) |

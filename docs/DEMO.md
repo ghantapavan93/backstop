@@ -109,8 +109,10 @@ on development calls wait in the review queue with an owner.
 
 - One generation per call: a repeat could move a few calls. The page says so.
 - v2's error rate differs between the two call sets (20 of 60 development calls
-  against 5 of 60 held out, Fisher p = 0.0013), which points to model instability as
-  much as to overfitting. The evidence does not rank the prompts.
+  against 5 of 60 held out, Fisher p = 0.0013). The adapter requests temperature 0 (the
+  recordings do not store the setting), so the model most likely handles the two sets
+  differently rather than sampling noisily; that explains the
+  reversal as much as overfitting does. The evidence does not rank the prompts.
 - The agency and the carriers named in the transcripts are fictional. Their names were put
   into the recorded outputs after recording; `docs/RED-TEAM.md` describes the substitution.
 - Review timestamps use the real clock (December 2026) while the compliance clock is
